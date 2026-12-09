@@ -1,41 +1,33 @@
 # savor.studio
 
-Static website for Savor Studio, a fitness studio in West Berkeley.
+"Coming soon" page for Savor Studio, served by GitHub Pages at https://savor.studio.
 
-Plain HTML/CSS/JS with no build step. Everything the site serves lives in `docs/`:
+Everything lives in `docs/`:
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: intro, highlighted weekly classes, studio news |
-| `contact.html` | Inquiry form (validates, does not send anywhere) |
-| `thanks.html` | Shown after a valid form submission |
-| `site.js` | "Today at the Studio" sidebar + form validation |
-| `style.css` | All styling |
+| `index.html` | The page: type, styles, and the WebGL silk shader, all inline |
+| `404.html` | Sends any unknown URL back to the home page |
 | `CNAME` | Custom domain for GitHub Pages |
 
 To preview locally: `python3 -m http.server -d docs 8000` then open http://localhost:8000.
 
-## The contact form
+## The backdrop
 
-The form checks required fields, email, phone and zip format, shows inline
-errors, then shows "Sending..." and redirects to `thanks.html`. No data is
-transmitted or stored. To make it real later, point the form's `action` at a
-form service (Formspree, Basin, Netlify Forms, etc.) and remove the
-`setupForm` submit handler in `site.js`.
+A single fragment shader (`<script id="fs">` in `index.html`) renders lit, slowly
+moving satin from domain-warped simplex noise. Knobs worth knowing:
 
-The "Today at the Studio" sidebar box is driven by the `SCHEDULE` object at
-the top of `site.js`. Edit it there when classes change.
+- `uv * 0.44`: fold size (smaller number gives bigger folds)
+- `BUMP`: relief depth
+- `c0`–`c3`, `cool`: the palette (aubergine, oxblood, copper, champagne, indigo shadow)
+- `uTime * 0.32`: overall speed
+- `aces(col * 0.95)`: exposure
 
-## Hosting (GitHub Pages)
+Render resolution adapts to the device's frame rate, the pointer gently steers the
+key light, `prefers-reduced-motion` gets a single still frame, and browsers without
+WebGL fall back to a CSS gradient.
 
-1. Push this repo to GitHub (the repo must be **public** on a free account).
-2. Repo **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*,
-   Branch = `main`, folder = `/docs`.
-3. At your domain registrar, add DNS records:
-   - `A` records for the apex `@` → `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153`, `185.199.111.153`
-   - `CNAME` for `www` → `<your-github-username>.github.io`
-4. Back in Settings → Pages, confirm the custom domain and tick **Enforce HTTPS**
-   once the certificate is issued (can take up to an hour).
+## Hosting
 
-Photos are from Unsplash (Unsplash License).
+GitHub Pages from `main` → `/docs`, HTTPS enforced. DNS is at Porkbun (four `A`
+records to GitHub's `185.199.108–111.153`, `www` CNAME to `ramiksadana.github.io`).
