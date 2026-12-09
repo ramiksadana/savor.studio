@@ -1,0 +1,6 @@
+# Local tool config - not part of the site
+.agents/
+.claude/
+.codex/
+.termic/
+.DS_Store
