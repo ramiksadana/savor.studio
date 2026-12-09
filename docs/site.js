@@ -20,7 +20,7 @@ function showToday() {
 	for (var i = 0; i < rows.length; i++) {
 		html += "<tr><td>" + rows[i][1] + "<br><span class=\"small\">with " + rows[i][2] + "</span></td><td class=\"r\">" + rows[i][0] + "</td></tr>";
 	}
-	html += "</table><p class=\"small\" style=\"margin:6px 0 0 0\"><a href=\"schedule.html\">Full weekly schedule &raquo;</a></p>";
+	html += "</table>";
 	el.innerHTML = html;
 }
 

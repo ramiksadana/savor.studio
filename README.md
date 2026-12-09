@@ -7,9 +7,6 @@ Plain HTML/CSS/JS with no build step. Everything the site serves lives in `docs/
 | File | What it is |
 |---|---|
 | `index.html` | Home: intro, highlighted weekly classes, studio news |
-| `schedule.html` | Full weekly class schedule and class descriptions |
-| `new-students.html` | What to expect, rates, FAQ, studio policies |
-| `teachers.html` | Teacher bios and studio history |
 | `contact.html` | Inquiry form (validates, does not send anywhere) |
 | `thanks.html` | Shown after a valid form submission |
 | `site.js` | "Today at the Studio" sidebar + form validation |
@@ -26,9 +23,8 @@ transmitted or stored. To make it real later, point the form's `action` at a
 form service (Formspree, Basin, Netlify Forms, etc.) and remove the
 `setupForm` submit handler in `site.js`.
 
-When you change the weekly schedule, update both the table in
-`schedule.html` and the `SCHEDULE` object at the top of `site.js` (it powers
-the "Today at the Studio" sidebar box).
+The "Today at the Studio" sidebar box is driven by the `SCHEDULE` object at
+the top of `site.js`. Edit it there when classes change.
 
 ## Hosting (GitHub Pages)
 
